@@ -1,0 +1,4 @@
+// The names of lexbor's headers; its C files come with them.
+@@اسمح(استيرادات_غير_مستعملة)
+استورد إتش_تي_إم_إل.مصدر;
+عام استورد "html_names.h";

@@ -1,0 +1,56 @@
+// Elements: their names, searching below them, and replacing what is inside them.
+استورد إتش_تي_إم_إل.أسماء;
+
+عام مرادف lxb_dom_element_t = lxb_dom_element_t;
+عام مرادف عنصر = lxb_dom_element_t;
+عام مرادف lxb_html_element_t = lxb_html_element_t;
+عام مرادف عنصر_إتش_تي_إم_إل = lxb_html_element_t;
+عام مرادف lxb_dom_element_create = lxb_dom_element_create;
+عام مرادف أنشئ_عنصرا_بنطاق = lxb_dom_element_create;
+عام مرادف lxb_dom_element_destroy = lxb_dom_element_destroy;
+عام مرادف حرر_عنصرا = lxb_dom_element_destroy;
+عام مرادف lxb_html_element_inner_html_set = lxb_html_element_inner_html_set;
+عام مرادف اضبط_ما_داخل_العنصر = lxb_html_element_inner_html_set;
+
+عام مرادف lxb_dom_element_qualified_name = lxb_dom_element_qualified_name;
+عام مرادف اسم_العنصر_المؤهل = lxb_dom_element_qualified_name;
+عام مرادف lxb_dom_element_qualified_name_upper = lxb_dom_element_qualified_name_upper;
+عام مرادف اسم_العنصر_المؤهل_بأحرف_كبيرة = lxb_dom_element_qualified_name_upper;
+عام مرادف lxb_dom_element_local_name = lxb_dom_element_local_name;
+عام مرادف اسم_العنصر_المحلي = lxb_dom_element_local_name;
+عام مرادف lxb_dom_element_prefix = lxb_dom_element_prefix;
+عام مرادف بادئة_العنصر = lxb_dom_element_prefix;
+عام مرادف lxb_dom_element_tag_name = lxb_dom_element_tag_name;
+عام مرادف اسم_وسم_العنصر = lxb_dom_element_tag_name;
+عام مرادف lxb_dom_element_tag_id = lxb_dom_element_tag_id;
+عام مرادف رقم_وسم_العنصر = lxb_dom_element_tag_id;
+عام مرادف lxb_dom_element_ns_id = lxb_dom_element_ns_id;
+عام مرادف رقم_نطاق_العنصر = lxb_dom_element_ns_id;
+عام مرادف lxb_dom_element_id = lxb_dom_element_id;
+عام مرادف معرف_العنصر = lxb_dom_element_id;
+عام مرادف lxb_dom_element_class = lxb_dom_element_class;
+عام مرادف صنف_العنصر = lxb_dom_element_class;
+
+عام مرادف lxb_dom_element_by_id = lxb_dom_element_by_id;
+عام مرادف عنصر_بالمعرف = lxb_dom_element_by_id;
+عام مرادف lxb_dom_elements_by_tag_name = lxb_dom_elements_by_tag_name;
+عام مرادف عناصر_بالوسم = lxb_dom_elements_by_tag_name;
+عام مرادف lxb_dom_elements_by_class_name = lxb_dom_elements_by_class_name;
+عام مرادف عناصر_بالصنف = lxb_dom_elements_by_class_name;
+عام مرادف lxb_dom_elements_by_attr = lxb_dom_elements_by_attr;
+عام مرادف عناصر_بالسمة = lxb_dom_elements_by_attr;
+عام مرادف lxb_dom_elements_by_attr_begin = lxb_dom_elements_by_attr_begin;
+عام مرادف عناصر_ببداية_السمة = lxb_dom_elements_by_attr_begin;
+عام مرادف lxb_dom_elements_by_attr_end = lxb_dom_elements_by_attr_end;
+عام مرادف عناصر_بنهاية_السمة = lxb_dom_elements_by_attr_end;
+عام مرادف lxb_dom_elements_by_attr_contain = lxb_dom_elements_by_attr_contain;
+عام مرادف عناصر_بمحتوى_السمة = lxb_dom_elements_by_attr_contain;
+
+عام مرادف lxb_tag_id_t = lxb_tag_id_t;
+عام مرادف رقم_وسم = lxb_tag_id_t;
+عام مرادف lxb_tag_name_by_id = lxb_tag_name_by_id;
+عام مرادف اسم_وسم_برقمه = lxb_tag_name_by_id;
+عام مرادف lxb_tag_name_upper_by_id = lxb_tag_name_upper_by_id;
+عام مرادف اسم_وسم_برقمه_بأحرف_كبيرة = lxb_tag_name_upper_by_id;
+عام مرادف lxb_tag_id_by_name = lxb_tag_id_by_name;
+عام مرادف رقم_وسم_باسمه = lxb_tag_id_by_name;

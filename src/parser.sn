@@ -1,0 +1,38 @@
+// A parser that is used for more than one document.
+استورد إتش_تي_إم_إل.أسماء;
+
+عام مرادف lxb_html_parser_t = lxb_html_parser_t;
+عام مرادف محلل_إتش_تي_إم_إل = lxb_html_parser_t;
+عام مرادف lxb_html_parser_create = lxb_html_parser_create;
+عام مرادف أنشئ_محللا = lxb_html_parser_create;
+عام مرادف lxb_html_parser_init = lxb_html_parser_init;
+عام مرادف هيئ_محللا = lxb_html_parser_init;
+عام مرادف lxb_html_parser_clean = lxb_html_parser_clean;
+عام مرادف نظف_محللا = lxb_html_parser_clean;
+عام مرادف lxb_html_parser_destroy = lxb_html_parser_destroy;
+عام مرادف حرر_محللا = lxb_html_parser_destroy;
+عام مرادف lxb_html_parser_status = lxb_html_parser_status;
+عام مرادف حالة_المحلل = lxb_html_parser_status;
+عام مرادف lxb_html_parser_scripting_set = lxb_html_parser_scripting_set;
+عام مرادف اضبط_النصوص_البرمجية_للمحلل = lxb_html_parser_scripting_set;
+عام مرادف lxb_html_parser_scripting = lxb_html_parser_scripting;
+عام مرادف نصوص_المحلل_البرمجية = lxb_html_parser_scripting;
+
+عام مرادف lxb_html_parse = lxb_html_parse;
+عام مرادف حلل = lxb_html_parse;
+عام مرادف lxb_html_parse_fragment = lxb_html_parse_fragment;
+عام مرادف حلل_جزءا = lxb_html_parse_fragment;
+عام مرادف lxb_html_parse_fragment_by_tag_id = lxb_html_parse_fragment_by_tag_id;
+عام مرادف حلل_جزءا_برقم_الوسم = lxb_html_parse_fragment_by_tag_id;
+عام مرادف lxb_html_parse_chunk_begin = lxb_html_parse_chunk_begin;
+عام مرادف ابدأ_التحليل_قطعا = lxb_html_parse_chunk_begin;
+عام مرادف lxb_html_parse_chunk_process = lxb_html_parse_chunk_process;
+عام مرادف حلل_قطعة = lxb_html_parse_chunk_process;
+عام مرادف lxb_html_parse_chunk_end = lxb_html_parse_chunk_end;
+عام مرادف أنه_التحليل_قطعا = lxb_html_parse_chunk_end;
+عام مرادف lxb_html_parse_fragment_chunk_begin = lxb_html_parse_fragment_chunk_begin;
+عام مرادف ابدأ_تحليل_جزء_قطعا = lxb_html_parse_fragment_chunk_begin;
+عام مرادف lxb_html_parse_fragment_chunk_process = lxb_html_parse_fragment_chunk_process;
+عام مرادف حلل_قطعة_من_جزء = lxb_html_parse_fragment_chunk_process;
+عام مرادف lxb_html_parse_fragment_chunk_end = lxb_html_parse_fragment_chunk_end;
+عام مرادف أنه_تحليل_جزء_قطعا = lxb_html_parse_fragment_chunk_end;

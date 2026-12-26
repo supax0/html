@@ -1,0 +1,26 @@
+// The nodes that hold text, comments and the document type.
+استورد إتش_تي_إم_إل.أسماء;
+
+عام مرادف lxb_dom_character_data_t = lxb_dom_character_data_t;
+عام مرادف بيانات_نصية = lxb_dom_character_data_t;
+عام مرادف lxb_dom_character_data_replace = lxb_dom_character_data_replace;
+عام مرادف استبدل_البيانات_النصية = lxb_dom_character_data_replace;
+عام مرادف lxb_dom_text_t = lxb_dom_text_t;
+عام مرادف عقدة_نصية = lxb_dom_text_t;
+عام مرادف lxb_dom_comment_t = lxb_dom_comment_t;
+عام مرادف تعليق = lxb_dom_comment_t;
+عام مرادف lxb_dom_cdata_section_t = lxb_dom_cdata_section_t;
+عام مرادف مقطع_بيانات_حرفية = lxb_dom_cdata_section_t;
+عام مرادف lxb_dom_processing_instruction_t = lxb_dom_processing_instruction_t;
+عام مرادف تعليمة_معالجة = lxb_dom_processing_instruction_t;
+عام مرادف lxb_dom_processing_instruction_target = lxb_dom_processing_instruction_target;
+عام مرادف هدف_تعليمة_المعالجة = lxb_dom_processing_instruction_target;
+
+عام مرادف lxb_dom_document_type_t = lxb_dom_document_type_t;
+عام مرادف نوع_مستند = lxb_dom_document_type_t;
+عام مرادف lxb_dom_document_type_name = lxb_dom_document_type_name;
+عام مرادف اسم_نوع_المستند = lxb_dom_document_type_name;
+عام مرادف lxb_dom_document_type_public_id = lxb_dom_document_type_public_id;
+عام مرادف معرف_نوع_المستند_العام = lxb_dom_document_type_public_id;
+عام مرادف lxb_dom_document_type_system_id = lxb_dom_document_type_system_id;
+عام مرادف معرف_نوع_المستند_النظامي = lxb_dom_document_type_system_id;

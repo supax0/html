@@ -1,0 +1,48 @@
+// Writing a node, or a node with all below it, as HTML text.
+استورد إتش_تي_إم_إل.أسماء;
+
+عام مرادف lxb_html_serialize_cb = lxb_html_serialize_cb;
+عام مرادف سلسل_عقدة = lxb_html_serialize_cb;
+عام مرادف lxb_html_serialize_str = lxb_html_serialize_str;
+عام مرادف نص_عقدة = lxb_html_serialize_str;
+عام مرادف lxb_html_serialize_tree_cb = lxb_html_serialize_tree_cb;
+عام مرادف سلسل_شجرة = lxb_html_serialize_tree_cb;
+عام مرادف lxb_html_serialize_tree_str = lxb_html_serialize_tree_str;
+عام مرادف نص_شجرة = lxb_html_serialize_tree_str;
+عام مرادف lxb_html_serialize_deep_cb = lxb_html_serialize_deep_cb;
+عام مرادف سلسل_البنات = lxb_html_serialize_deep_cb;
+عام مرادف lxb_html_serialize_deep_str = lxb_html_serialize_deep_str;
+عام مرادف نص_البنات = lxb_html_serialize_deep_str;
+
+عام مرادف lxb_html_serialize_pretty_cb = lxb_html_serialize_pretty_cb;
+عام مرادف سلسل_عقدة_منسقة = lxb_html_serialize_pretty_cb;
+عام مرادف lxb_html_serialize_pretty_str = lxb_html_serialize_pretty_str;
+عام مرادف نص_عقدة_منسقة = lxb_html_serialize_pretty_str;
+عام مرادف lxb_html_serialize_pretty_tree_cb = lxb_html_serialize_pretty_tree_cb;
+عام مرادف سلسل_شجرة_منسقة = lxb_html_serialize_pretty_tree_cb;
+عام مرادف lxb_html_serialize_pretty_tree_str = lxb_html_serialize_pretty_tree_str;
+عام مرادف نص_شجرة_منسقة = lxb_html_serialize_pretty_tree_str;
+عام مرادف lxb_html_serialize_pretty_deep_cb = lxb_html_serialize_pretty_deep_cb;
+عام مرادف سلسل_البنات_منسقة = lxb_html_serialize_pretty_deep_cb;
+عام مرادف lxb_html_serialize_pretty_deep_str = lxb_html_serialize_pretty_deep_str;
+عام مرادف نص_البنات_منسقة = lxb_html_serialize_pretty_deep_str;
+عام مرادف lxb_html_serialize_opt_t = lxb_html_serialize_opt_t;
+عام مرادف خيارات_السلسلة = lxb_html_serialize_opt_t;
+عام مرادف LXB_HTML_SERIALIZE_OPT_UNDEF = LXB_HTML_SERIALIZE_OPT_UNDEF;
+عام مرادف بلا_خيارات_سلسلة = LXB_HTML_SERIALIZE_OPT_UNDEF;
+عام مرادف LXB_HTML_SERIALIZE_OPT_SKIP_WS_NODES = LXB_HTML_SERIALIZE_OPT_SKIP_WS_NODES;
+عام مرادف بلا_عقد_الفراغات = LXB_HTML_SERIALIZE_OPT_SKIP_WS_NODES;
+عام مرادف LXB_HTML_SERIALIZE_OPT_SKIP_COMMENT = LXB_HTML_SERIALIZE_OPT_SKIP_COMMENT;
+عام مرادف بلا_تعليقات = LXB_HTML_SERIALIZE_OPT_SKIP_COMMENT;
+عام مرادف LXB_HTML_SERIALIZE_OPT_RAW = LXB_HTML_SERIALIZE_OPT_RAW;
+عام مرادف بلا_تهريب = LXB_HTML_SERIALIZE_OPT_RAW;
+عام مرادف LXB_HTML_SERIALIZE_OPT_WITHOUT_CLOSING = LXB_HTML_SERIALIZE_OPT_WITHOUT_CLOSING;
+عام مرادف بلا_وسوم_إغلاق = LXB_HTML_SERIALIZE_OPT_WITHOUT_CLOSING;
+عام مرادف LXB_HTML_SERIALIZE_OPT_TAG_WITH_NS = LXB_HTML_SERIALIZE_OPT_TAG_WITH_NS;
+عام مرادف وسوم_بنطاقاتها = LXB_HTML_SERIALIZE_OPT_TAG_WITH_NS;
+عام مرادف LXB_HTML_SERIALIZE_OPT_WITHOUT_TEXT_INDENT = LXB_HTML_SERIALIZE_OPT_WITHOUT_TEXT_INDENT;
+عام مرادف بلا_إزاحة_النص = LXB_HTML_SERIALIZE_OPT_WITHOUT_TEXT_INDENT;
+عام مرادف LXB_HTML_SERIALIZE_OPT_FULL_DOCTYPE = LXB_HTML_SERIALIZE_OPT_FULL_DOCTYPE;
+عام مرادف نوع_مستند_كامل = LXB_HTML_SERIALIZE_OPT_FULL_DOCTYPE;
+عام مرادف lxb_html_serialize_cb_f = lxb_html_serialize_cb_f;
+عام مرادف رد_نداء_السلسلة = lxb_html_serialize_cb_f;

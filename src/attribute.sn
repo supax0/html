@@ -1,0 +1,38 @@
+// The attributes of an element.
+استورد إتش_تي_إم_إل.أسماء;
+
+عام مرادف lxb_dom_attr_t = lxb_dom_attr_t;
+عام مرادف سمة_عنصر = lxb_dom_attr_t;
+عام مرادف lxb_dom_element_has_attributes = lxb_dom_element_has_attributes;
+عام مرادف للعنصر_سمات = lxb_dom_element_has_attributes;
+عام مرادف lxb_dom_element_has_attribute = lxb_dom_element_has_attribute;
+عام مرادف للعنصر_سمة = lxb_dom_element_has_attribute;
+عام مرادف lxb_dom_element_get_attribute = lxb_dom_element_get_attribute;
+عام مرادف قيمة_سمة_العنصر = lxb_dom_element_get_attribute;
+عام مرادف lxb_dom_element_set_attribute = lxb_dom_element_set_attribute;
+عام مرادف اضبط_سمة_العنصر = lxb_dom_element_set_attribute;
+عام مرادف lxb_dom_element_remove_attribute = lxb_dom_element_remove_attribute;
+عام مرادف أزل_سمة_العنصر = lxb_dom_element_remove_attribute;
+عام مرادف lxb_dom_element_attr_by_name = lxb_dom_element_attr_by_name;
+عام مرادف سمة_باسمها = lxb_dom_element_attr_by_name;
+عام مرادف lxb_dom_element_first_attribute = lxb_dom_element_first_attribute;
+عام مرادف أول_سمة = lxb_dom_element_first_attribute;
+عام مرادف lxb_dom_element_next_attribute = lxb_dom_element_next_attribute;
+عام مرادف السمة_التالية = lxb_dom_element_next_attribute;
+عام مرادف lxb_dom_element_prev_attribute = lxb_dom_element_prev_attribute;
+عام مرادف السمة_السابقة = lxb_dom_element_prev_attribute;
+عام مرادف lxb_dom_element_last_attribute = lxb_dom_element_last_attribute;
+عام مرادف آخر_سمة = lxb_dom_element_last_attribute;
+عام مرادف lxb_dom_element_id_attribute = lxb_dom_element_id_attribute;
+عام مرادف سمة_المعرف = lxb_dom_element_id_attribute;
+عام مرادف lxb_dom_element_class_attribute = lxb_dom_element_class_attribute;
+عام مرادف سمة_الصنف = lxb_dom_element_class_attribute;
+
+عام مرادف lxb_dom_attr_qualified_name = lxb_dom_attr_qualified_name;
+عام مرادف اسم_السمة_المؤهل = lxb_dom_attr_qualified_name;
+عام مرادف lxb_dom_attr_local_name = lxb_dom_attr_local_name;
+عام مرادف اسم_السمة_المحلي = lxb_dom_attr_local_name;
+عام مرادف lxb_dom_attr_value = lxb_dom_attr_value;
+عام مرادف قيمة_السمة = lxb_dom_attr_value;
+عام مرادف lxb_dom_attr_set_value = lxb_dom_attr_set_value;
+عام مرادف اضبط_قيمة_السمة = lxb_dom_attr_set_value;

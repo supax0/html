@@ -1,0 +1,23 @@
+// The list that a search fills.
+استورد إتش_تي_إم_إل.أسماء;
+
+عام مرادف lxb_dom_collection_t = lxb_dom_collection_t;
+عام مرادف مجموعة_عقد = lxb_dom_collection_t;
+عام مرادف lxb_dom_collection_make = lxb_dom_collection_make;
+عام مرادف كون_مجموعة_عقد = lxb_dom_collection_make;
+عام مرادف lxb_dom_collection_create = lxb_dom_collection_create;
+عام مرادف أنشئ_مجموعة_عقد = lxb_dom_collection_create;
+عام مرادف lxb_dom_collection_init = lxb_dom_collection_init;
+عام مرادف هيئ_مجموعة_عقد = lxb_dom_collection_init;
+عام مرادف lxb_dom_collection_clean = lxb_dom_collection_clean;
+عام مرادف أفرغ_مجموعة_عقد = lxb_dom_collection_clean;
+عام مرادف lxb_dom_collection_destroy = lxb_dom_collection_destroy;
+عام مرادف حرر_مجموعة_عقد = lxb_dom_collection_destroy;
+عام مرادف lxb_dom_collection_append = lxb_dom_collection_append;
+عام مرادف ألحق_بمجموعة_عقد = lxb_dom_collection_append;
+عام مرادف lxb_dom_collection_length = lxb_dom_collection_length;
+عام مرادف عدد_عقد_المجموعة = lxb_dom_collection_length;
+عام مرادف lxb_dom_collection_element = lxb_dom_collection_element;
+عام مرادف عنصر_بموضعه = lxb_dom_collection_element;
+عام مرادف lxb_dom_collection_node = lxb_dom_collection_node;
+عام مرادف عقدة_بموضعها = lxb_dom_collection_node;

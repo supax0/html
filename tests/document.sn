@@ -1,0 +1,179 @@
+// Pages parsed, searched, changed and written again.
+import std.panicking;
+import std.string.from_bytes;
+import std.ffi.c_str;
+import html.attribute;
+import html.collection;
+import html.document;
+import html.element;
+import html.encoding;
+import html.node;
+import html.parser;
+import html.selectors;
+import html.serialize;
+import html.status;
+
+def text_of(start: *u8, count: u64): string {
+    let bytes: mutable vector u8 = [];
+    let i: mutable u64 = 0;
+    while (i < count) {
+        unsafe { append(bytes, *((start as u64 + i) as *u8)); }
+        i := i + 1;
+    }
+    return from_bytes(&bytes);
+}
+
+def is_ok(status: lxb_status_t): bool { return (status as int) == (LXB_STATUS_OK as int); }
+
+def parsed(source: string): *mutable lxb_html_document_t {
+    let page: *mutable lxb_html_document_t = lxb_html_document_create();
+    assert((page as u64) != 0);
+    let bytes: vector u8 = nul_terminated_bytes_from_text(source);
+    assert(is_ok(lxb_html_document_parse(page, &bytes[0], (length(bytes) - 1) as u64)));
+    return page;
+}
+
+// A document and an element begin with their node, as the macros of the library use them.
+def node_of(page: *mutable lxb_html_document_t): *mutable lxb_dom_node_t { unsafe { return page as *mutable lxb_dom_node_t; } }
+
+def body_of(page: *mutable lxb_html_document_t): *mutable lxb_dom_element_t {
+    unsafe { return (lxb_html_document_body_element(page) as u64) as *mutable lxb_dom_element_t; }
+}
+
+def found(page: *mutable lxb_html_document_t, id: string): *mutable lxb_dom_element_t {
+    let bytes: vector u8 = nul_terminated_bytes_from_text(id);
+    let answer: *mutable lxb_dom_element_t = lxb_dom_element_by_id(body_of(page), &bytes[0], (length(bytes) - 1) as u64);
+    assert((answer as u64) != 0);
+    return answer;
+}
+
+@@c_abi
+def collect(data: *u8, size: u64, state: *mutable unit): lxb_status_t {
+    let out: *mutable vector u8;
+    unsafe { out := state as *mutable vector u8; }
+    let i: mutable u64 = 0;
+    while (i < size) {
+        unsafe { append(*out, *((data as u64 + i) as *u8)); }
+        i := i + 1;
+    }
+    return LXB_STATUS_OK as lxb_status_t;
+}
+
+def written(node: *mutable lxb_dom_node_t): string {
+    let out: mutable vector u8 = [];
+    let state: *mutable vector u8 = &mutable out;
+    unsafe { assert(is_ok(lxb_html_serialize_tree_cb(node, c_function_address(collect), state as *mutable unit))); }
+    return from_bytes(&out);
+}
+
+@@test
+def missing_tags_are_added(): unit {
+    let page: *mutable lxb_html_document_t = parsed("<!DOCTYPE html><title> كتاب </title><p>one<p>two &amp; <b>three");
+    assert(written(node_of(page)) == "<!DOCTYPE html><html><head><title> كتاب </title></head><body><p>one</p><p>two &amp; <b>three</b></p></body></html>");
+    let size: mutable u64 = 0;
+    let title: *u8 = lxb_html_document_title(page, &mutable size);
+    assert(text_of(title, size) == "كتاب");
+    lxb_html_document_destroy(page);
+}
+
+@@test
+def attributes_and_text_change(): unit {
+    let page: *mutable lxb_html_document_t = parsed("<a id=link href=\"/old\">x</a>");
+    let link: *mutable lxb_dom_element_t = found(page, "link");
+    let name: vector u8 = nul_terminated_bytes_from_text("href");
+    let size: mutable u64 = 0;
+    let before: *u8 = lxb_dom_element_get_attribute(link, &name[0], 4, &mutable size);
+    assert(text_of(before, size) == "/old");
+    let value: vector u8 = nul_terminated_bytes_from_text("/a?b&c");
+    assert((lxb_dom_element_set_attribute(link, &name[0], 4, &value[0], 6) as u64) != 0);
+    let words: vector u8 = nul_terminated_bytes_from_text("<y>");
+    let link_node: *mutable lxb_dom_node_t;
+    unsafe { link_node := link as *mutable lxb_dom_node_t; }
+    assert(is_ok(lxb_dom_node_text_content_set(link_node, &words[0], 3)));
+    assert(written(link_node) == "<a id=\"link\" href=\"/a?b&amp;c\">&lt;y&gt;</a>");
+    lxb_html_document_destroy(page);
+}
+
+@@test
+def elements_are_found_and_removed_by_tag(): unit {
+    let page: *mutable lxb_html_document_t = parsed("<ul id=list><li>1<li>2<li>3</ul>");
+    let dom: *mutable lxb_dom_document_t;
+    unsafe { dom := page as *mutable lxb_dom_document_t; }
+    let items: *mutable lxb_dom_collection_t = lxb_dom_collection_make(dom, 4);
+    let name: vector u8 = nul_terminated_bytes_from_text("li");
+    assert(is_ok(lxb_dom_elements_by_tag_name(body_of(page), items, &name[0], 2)));
+    assert(lxb_dom_collection_length(items) == 3);
+    let second: *mutable lxb_dom_node_t = lxb_dom_collection_node(items, 1);
+    lxb_dom_node_remove(second);
+    lxb_dom_node_destroy_deep(second);
+    lxb_dom_collection_destroy(items, 1);
+    unsafe { assert(written((found(page, "list") as u64) as *mutable lxb_dom_node_t) == "<ul id=\"list\"><li>1</li><li>3</li></ul>"); }
+    lxb_html_document_destroy(page);
+}
+
+@@c_abi
+def count_match(_node: *mutable lxb_dom_node_t, _weight: lxb_css_selector_specificity_t, state: *mutable unit): lxb_status_t {
+    let matches: *mutable u32;
+    unsafe { matches := state as *mutable u32; }
+    unsafe { *matches := *matches + 1; }
+    return LXB_STATUS_OK as lxb_status_t;
+}
+
+def matches_of(page: *mutable lxb_html_document_t, selector: string): u32 {
+    let css: *mutable lxb_css_parser_t = lxb_css_parser_create();
+    assert(is_ok(lxb_css_parser_init(css, 0 as *mutable lxb_css_syntax_tokenizer_t)));
+    let finder: *mutable lxb_selectors_t = lxb_selectors_create();
+    assert(is_ok(lxb_selectors_init(finder)));
+    let bytes: vector u8 = nul_terminated_bytes_from_text(selector);
+    let list: *mutable lxb_css_selector_list_t = lxb_css_selectors_parse(css, &bytes[0], (length(bytes) - 1) as u64);
+    assert((list as u64) != 0);
+    let count: mutable u32 = 0;
+    let state: *mutable u32 = &mutable count;
+    unsafe {
+        assert(is_ok(lxb_selectors_find(
+            finder, node_of(page), list as *lxb_css_selector_list_t, c_function_address(count_match), state as *mutable unit
+        )));
+    }
+    lxb_selectors_destroy(finder, 1);
+    lxb_css_parser_destroy(css, 1);
+    lxb_css_selector_list_destroy_memory(list);
+    return count;
+}
+
+@@test
+def selectors_find_elements(): unit {
+    let page: *mutable lxb_html_document_t = parsed("<div><p class='x z'></p><p id='y'></p></div>");
+    assert(matches_of(page, "p") == 2);
+    assert(matches_of(page, ".x") == 1);
+    assert(matches_of(page, ".x, div:has(p[id=Y i])") == 2);
+    assert(matches_of(page, "p > div") == 0);
+    lxb_html_document_destroy(page);
+}
+
+@@test
+def a_page_arrives_in_pieces(): unit {
+    let tool: *mutable lxb_html_parser_t = lxb_html_parser_create();
+    assert(is_ok(lxb_html_parser_init(tool)));
+    let page: *mutable lxb_html_document_t = lxb_html_parse_chunk_begin(tool);
+    let first: vector u8 = nul_terminated_bytes_from_text("<p id=a>he");
+    let last: vector u8 = nul_terminated_bytes_from_text("llo");
+    assert(is_ok(lxb_html_parse_chunk_process(tool, &first[0], (length(first) - 1) as u64)));
+    assert(is_ok(lxb_html_parse_chunk_process(tool, &last[0], 3)));
+    assert(is_ok(lxb_html_parse_chunk_end(tool)));
+    lxb_html_parser_destroy(tool);
+    unsafe { assert(written((found(page, "a") as u64) as *mutable lxb_dom_node_t) == "<p id=\"a\">hello</p>"); }
+    lxb_html_document_destroy(page);
+}
+
+@@test
+def the_named_encoding_is_found(): unit {
+    let finder: *mutable lxb_html_encoding_t = lxb_html_encoding_create();
+    assert(is_ok(lxb_html_encoding_init(finder)));
+    let bytes: vector u8 = nul_terminated_bytes_from_text("<html><meta charset=\"windows-1256\"><p>");
+    let end: *u8 = &bytes[length(bytes) - 1];
+    assert(is_ok(lxb_html_encoding_determine(finder, &bytes[0], end)));
+    assert(lxb_html_encoding_meta_length(finder) == 1);
+    let entry: *mutable lxb_html_encoding_entry_t = lxb_html_encoding_meta_entry(finder, 0);
+    unsafe { assert(text_of((*entry).name, (*entry).end as u64 - (*entry).name as u64) == "windows-1256"); }
+    lxb_html_encoding_destroy(finder, 1);
+}

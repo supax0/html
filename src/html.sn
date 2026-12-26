@@ -1,0 +1,14 @@
+// lexbor: every module names the declarations of one part of the library.
+module attribute { ar: سمات };
+module collection { ar: مجموعات };
+module document { ar: مستندات };
+module element { ar: عناصر };
+module encoding { ar: ترميز };
+module names { ar: أسماء };
+module node { ar: عقد };
+module parser { ar: محلل };
+module selectors { ar: محددات };
+module serialize { ar: سلسلة };
+module source { ar: مصدر };
+module status { ar: حالات };
+module text { ar: نصوص };

@@ -1,0 +1,25 @@
+// Finding the encoding that the first bytes of a page name.
+استورد إتش_تي_إم_إل.أسماء;
+
+عام مرادف lxb_html_encoding_t = lxb_html_encoding_t;
+عام مرادف باحث_الترميز = lxb_html_encoding_t;
+عام مرادف lxb_html_encoding_entry_t = lxb_html_encoding_entry_t;
+عام مرادف ترميز_مسمى = lxb_html_encoding_entry_t;
+عام مرادف lxb_html_encoding_create = lxb_html_encoding_create;
+عام مرادف أنشئ_باحث_الترميز = lxb_html_encoding_create;
+عام مرادف lxb_html_encoding_init = lxb_html_encoding_init;
+عام مرادف هيئ_باحث_الترميز = lxb_html_encoding_init;
+عام مرادف lxb_html_encoding_clean = lxb_html_encoding_clean;
+عام مرادف نظف_باحث_الترميز = lxb_html_encoding_clean;
+عام مرادف lxb_html_encoding_destroy = lxb_html_encoding_destroy;
+عام مرادف حرر_باحث_الترميز = lxb_html_encoding_destroy;
+عام مرادف lxb_html_encoding_determine = lxb_html_encoding_determine;
+عام مرادف حدد_الترميز = lxb_html_encoding_determine;
+عام مرادف lxb_html_encoding_prescan = lxb_html_encoding_prescan;
+عام مرادف افحص_البداية_للترميز = lxb_html_encoding_prescan;
+عام مرادف lxb_html_encoding_content = lxb_html_encoding_content;
+عام مرادف ترميز_من_المحتوى = lxb_html_encoding_content;
+عام مرادف lxb_html_encoding_meta_entry = lxb_html_encoding_meta_entry;
+عام مرادف ترميز_بموضعه = lxb_html_encoding_meta_entry;
+عام مرادف lxb_html_encoding_meta_length = lxb_html_encoding_meta_length;
+عام مرادف عدد_الترميزات = lxb_html_encoding_meta_length;
